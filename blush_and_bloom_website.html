@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Blush & Bloom — beauty and skincare for your everyday glow.">
+<title>Blush & Bloom | Beauty & Skincare</title>
+<style>
+:root{--rose:#bd647e;--deep:#6d3c4d;--pink:#f8e3e9;--cream:#fffaf8;--ink:#392c31;--muted:#927d84;--line:#f0dce2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}button,input,select{font:inherit}
+.announcement{background:var(--deep);color:white;text-align:center;padding:9px;font-size:10px;letter-spacing:1.5px}
+header{position:sticky;top:0;z-index:10;background:#fffaf8ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{max-width:1160px;margin:auto;padding:13px 22px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:25px Georgia,serif;color:var(--deep)}.logo small{display:block;font:9px Arial,sans-serif;letter-spacing:3px;color:var(--rose);margin-top:4px}
+.links{display:flex;gap:24px;font-size:11px;letter-spacing:1px;color:#765e67}.links a:hover{color:var(--rose)}
+.navright{display:flex;gap:8px}.round{border:1px solid var(--line);background:white;color:var(--deep);border-radius:50%;width:38px;height:38px;cursor:pointer;position:relative}.count{position:absolute;right:-4px;top:-5px;background:var(--rose);color:white;border-radius:50%;font-size:10px;min-width:17px;height:17px;display:grid;place-items:center}
+.menu{display:none}.wrap{max-width:1160px;margin:auto;padding:0 22px}
+.hero{margin:28px auto 0;border-radius:25px;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;min-height:465px;background:linear-gradient(115deg,#f9e5eb,#f4d1dd 60%,#f4e8e2)}
+.herotext{padding:65px 8%;align-self:center}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:bold}
+h1{font:clamp(45px,6vw,74px)/1 Georgia,serif;font-weight:normal;color:var(--deep);margin:18px 0}
+.herotext p{font-size:14px;line-height:1.9;color:#795e68;max-width:430px}
+.btn{display:inline-block;border:0;border-radius:25px;background:var(--rose);color:white;padding:14px 22px;font-size:11px;letter-spacing:.6px;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--deep);transform:translateY(-2px)}.btn.white{background:white;color:var(--deep);border:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.heroimage{position:relative;display:grid;place-items:center;padding:25px;min-height:400px}.heroimage:before{content:"";position:absolute;width:80%;aspect-ratio:1;background:#fff8f1a8;border-radius:50%}
+.heroimage img{position:relative;width:82%;height:360px;object-fit:cover;border-radius:48% 48% 18px 18px;box-shadow:0 15px 40px #9b5b7020}
+.stamp{position:absolute;right:8%;bottom:35px;width:88px;height:88px;border-radius:50%;background:#fffaf0;color:var(--rose);display:grid;place-items:center;text-align:center;font:12px/1.3 Georgia,serif;transform:rotate(8deg)}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 58px}.benefit{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:11px}.benefit b{display:block;color:var(--deep);font:17px Georgia,serif;margin-bottom:5px}
+section.content{padding:28px 0 58px;scroll-margin-top:85px}.heading{text-align:center;margin-bottom:25px}.heading h2{font:clamp(30px,4vw,42px) Georgia,serif;font-weight:normal;color:var(--deep);margin:9px 0}.heading p{font-size:12px;color:var(--muted)}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:20px}.chip{background:white;border:1px solid var(--line);border-radius:22px;padding:9px 16px;color:#795e68;font-size:11px;cursor:pointer}.chip.active,.chip:hover{background:var(--deep);color:white;border-color:var(--deep)}
+.tools{display:flex;justify-content:space-between;gap:10px;margin-bottom:16px}.search,.sort{border:1px solid var(--line);border-radius:22px;background:white;padding:11px 15px;font-size:11px;color:var(--ink);outline:none}.search{width:min(300px,65%)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{border:1px solid var(--line);background:white;border-radius:16px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 12px 30px #9b5b7015}
+.photo{height:220px;background:var(--pink);position:relative}.photo img{width:100%;height:100%;object-fit:cover;display:block}.tag{position:absolute;left:10px;top:10px;background:#fffaf0;color:var(--rose);padding:6px 9px;border-radius:20px;font-size:9px;text-transform:uppercase;letter-spacing:1px}.heart{position:absolute;right:10px;top:9px;border:0;background:#ffffffdf;color:var(--rose);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px}.heart.on{background:var(--rose);color:white}
+.info{padding:13px}.type{font-size:9px;letter-spacing:1.5px;color:var(--rose);text-transform:uppercase}.info h3{font:18px Georgia,serif;font-weight:normal;color:var(--deep);margin:7px 0}.desc{font-size:10px;line-height:1.5;color:var(--muted);min-height:30px}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.price{font-size:12px;font-weight:bold;color:var(--deep)}.add{border:1px solid var(--rose);border-radius:20px;background:white;color:var(--rose);padding:7px 11px;font-size:10px;cursor:pointer}.add:hover{background:var(--rose);color:white}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);font-size:13px;background:white;border:1px dashed var(--line);border-radius:14px}
+.story{display:grid;grid-template-columns:1fr 1fr;background:#f8e8ec;border-radius:22px;overflow:hidden}.story img{width:100%;height:100%;min-height:310px;object-fit:cover}.storytext{padding:45px;align-self:center}.storytext h2{font:37px Georgia,serif;font-weight:normal;color:var(--deep);margin:12px 0}.storytext p{font-size:12px;line-height:1.9;color:#795e68}
+.routines{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.routine{background:white;border:1px solid var(--line);border-radius:15px;padding:22px}.number{width:33px;height:33px;border-radius:50%;background:var(--pink);color:var(--rose);display:grid;place-items:center;font:16px Georgia,serif}.routine h3{font:19px Georgia,serif;font-weight:normal;color:var(--deep);margin:13px 0 6px}.routine p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+.newsletter{background:linear-gradient(120deg,#f8e2e9,#f7eee8);border-radius:22px;text-align:center;padding:42px 18px}.newsletter h2{font:35px Georgia,serif;font-weight:normal;color:var(--deep);margin:10px}.newsletter p{font-size:11px;color:#806873}.signup{display:flex;gap:8px;max-width:420px;margin:18px auto 0}.signup input{flex:1;min-width:0;border:1px solid #e9cbd4;border-radius:22px;padding:12px 15px;font-size:11px;outline:none}
+footer{background:#4d303c;color:#f5e4ea;margin-top:48px;padding:38px 22px 18px}.foot{max-width:1160px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.foot h3{font:23px Georgia,serif;font-weight:normal;margin:0 0 10px}.foot h4{font:16px Georgia,serif;font-weight:normal;margin:0 0 12px}.foot p,.foot a{font-size:11px;line-height:1.9;color:#e5cbd4}.footlinks{display:grid;gap:4px}.copy{max-width:1160px;margin:24px auto 0;border-top:1px solid #795967;padding-top:15px;text-align:center;font-size:10px;color:#d3b5c0}
+.overlay{display:none;position:fixed;inset:0;background:#26151db0;z-index:30}.overlay.open{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(410px,100%);background:var(--cream);padding:23px;display:flex;flex-direction:column}.drawerhead{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px}.drawerhead h2{font:26px Georgia,serif;font-weight:normal;color:var(--deep);margin:0}.close{border:0;background:none;font-size:25px;color:var(--deep);cursor:pointer}.cartitems{overflow:auto;flex:1}.cartrow{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.cartrow b{font:16px Georgia,serif;color:var(--deep)}.cartrow small{display:block;font-size:10px;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{border:1px solid var(--line);background:white;border-radius:50%;width:23px;height:23px;cursor:pointer}.remove{border:0;background:none;color:var(--rose);font-size:10px;cursor:pointer}.total{border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;font-weight:bold;color:var(--deep);margin-bottom:14px}.cartempty{text-align:center;padding:45px 8px;color:var(--muted);font:15px Georgia,serif}.note{font-size:10px;line-height:1.5;color:var(--muted);margin-top:9px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--deep);color:white;padding:11px 19px;border-radius:25px;font-size:11px;opacity:0;transition:.25s;z-index:50;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.photo{height:210px}.heroimage img{height:300px}.routines{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){nav{padding:10px 15px;min-height:65px}.menu{display:block}.links{display:none;position:absolute;top:65px;left:0;right:0;background:var(--cream);padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;gap:16px}.links.open{display:flex}.logo{font-size:21px}.wrap{padding:0 15px}.hero{grid-template-columns:1fr;margin-top:15px}.herotext{padding:35px 25px 12px}.heroimage{min-height:280px}.heroimage img{height:250px}.stamp{bottom:22px}.benefits{gap:6px;margin-bottom:35px}.benefit{padding:12px 5px;font-size:9px}.benefit b{font-size:13px}.grid{gap:9px}.photo{height:165px}.info{padding:10px}.info h3{font-size:16px}.desc{font-size:9px}.tools{flex-direction:column}.search{width:100%}.sort{align-self:flex-end}.story{grid-template-columns:1fr}.story img{min-height:220px}.storytext{padding:28px}.routines{grid-template-columns:1fr}.signup{flex-direction:column}.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="announcement">A LITTLE SELF-CARE, A LOT OF LOVE ♡ &nbsp; WELCOME TO BLUSH & BLOOM</div>
+<header><nav>
+<a class="logo" href="#home">Blush & Bloom<small>BEAUTY · SKINCARE · SELF-LOVE</small></a>
+<button class="round menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+<div class="links" id="links"><a href="#home">HOME</a><a href="#shop">SHOP</a><a href="#story">OUR STORY</a><a href="#routine">SKINCARE TIPS</a><a href="#contact">CONTACT</a></div>
+<div class="navright"><button class="round" id="openCart" aria-label="Open shopping bag">♡<span class="count" id="count">0</span></button></div>
+</nav></header>
+<main class="wrap">
+<section class="hero" id="home"><div class="herotext"><div class="eyebrow">A softer kind of glow ✦</div><h1>Love the skin<br>you're in.</h1><p>Discover feel-good skincare essentials and little moments of self-care. Thoughtful picks, simple routines, and a glow that feels like you.</p><div class="actions"><a class="btn" href="#shop">SHOP THE COLLECTION ↗</a><a class="btn white" href="#routine">EXPLORE ROUTINES</a></div></div>
+<div class="heroimage"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85" alt="Skincare products arranged beautifully"><div class="stamp">your daily<br>dose of<br>♡ self-love</div></div></section>
+<div class="benefits"><div class="benefit"><b>♡ Feel-good finds</b>Thoughtfully selected essentials</div><div class="benefit"><b>✧ Simple routines</b>Easy steps for everyday care</div><div class="benefit"><b>☁ Soft moments</b>A little time just for you</div></div>
+<section class="content" id="shop"><div class="heading"><div class="eyebrow">The pretty little edit</div><h2>Shop our favourites</h2><p>Find your next feel-good skincare essential.</p></div>
+<div class="filters" id="filters"><button class="chip active" data-cat="All">All products</button><button class="chip" data-cat="Skincare">Skincare</button><button class="chip" data-cat="Bodycare">Bodycare</button><button class="chip" data-cat="Beauty">Beauty</button><button class="chip" data-cat="Accessories">Accessories</button></div>
+<div class="tools"><input class="search" id="search" placeholder="Search your favourites..."><select class="sort" id="sort"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div><div class="grid" id="products"></div></section>
+<section class="content" id="story"><div class="story"><img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1000&q=85" alt="Soft pink beauty and skincare still life"><div class="storytext"><div class="eyebrow">A note from us</div><h2>Beauty begins with caring for you.</h2><p>Blush & Bloom is a little corner for everyday self-care. We believe skincare doesn't need to be complicated. It can be a few thoughtful steps, a quiet moment, and products you enjoy reaching for.</p><p>Take your time, find what feels right, and let your own kind of glow bloom.</p><a class="btn" href="#routine">A LITTLE SELF-CARE GUIDE</a></div></div></section>
+<section class="content" id="routine"><div class="heading"><div class="eyebrow">Keep it simple</div><h2>Your everyday skincare ritual</h2><p>A beginner-friendly routine. Choose products that suit your skin and follow their labels.</p></div><div class="routines">
+<div class="routine"><div class="number">01</div><h3>Cleanse gently</h3><p>Start with a gentle cleanser to wash away daily dirt and leave your skin feeling fresh. Avoid harsh scrubbing.</p></div>
+<div class="routine"><div class="number">02</div><h3>Moisturise</h3><p>Apply a moisturiser that feels comfortable for your skin. Keeping skin hydrated helps support its natural barrier.</p></div>
+<div class="routine"><div class="number">03</div><h3>Protect in the day</h3><p>Use broad-spectrum SPF 30 or higher during the daytime, and reapply as directed on the product label.</p></div>
+</div></section>
+<section class="content" id="contact"><div class="newsletter"><div class="eyebrow">A little note from us</div><h2>Stay in the glow ♡</h2><p>Join our little list for skincare tips, new arrivals and lovely updates.</p><form class="signup" id="signup"><input type="email" id="email" placeholder="Your email address" required><button class="btn" type="submit">COUNT ME IN</button></form></div></section>
+</main>
+<footer><div class="foot"><div><h3>Blush & Bloom</h3><p>Beauty, skincare and little moments of self-love.<br>Glow softly. Shine beautifully.</p></div><div><h4>Explore</h4><div class="footlinks"><a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#routine">Skincare tips</a></div></div><div><h4>Say hello</h4><div class="footlinks"><a href="mailto:hello@blushandbloom.example">Email us</a><a href="#contact">Newsletter</a><a href="#home">Back to top ↑</a></div></div></div><div class="copy">© 2026 Blush & Bloom · A demo beauty storefront made with ♡</div></footer>
+<div class="overlay" id="overlay"><aside class="drawer"><div class="drawerhead"><h2>Your shopping bag ♡</h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div><div class="cartitems" id="cartItems"></div><div class="cartfoot"><div class="total"><span>Subtotal</span><span id="subtotal">₹0</span></div><button class="btn" style="width:100%" id="checkout">CONTINUE TO CHECKOUT</button><div class="note">Demo website: checkout is a preview only. No payment will be taken.</div></div></aside></div>
+<div class="toast" id="toast"></div>
+<script>
+const catalog=[
+{id:1,name:"Petal Dew Cleanser",cat:"Skincare",price:499,tag:"Bestseller",desc:"A gentle-feel daily cleansing essential.",emoji:"🫧",img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=650&q=80"},
+{id:2,name:"Rose Cloud Moisturiser",cat:"Skincare",price:649,tag:"Soft favourite",desc:"A comforting moisturising step for your routine.",emoji:"🌸",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=650&q=80"},
+{id:3,name:"Daily Glow Sunscreen",cat:"Skincare",price:599,tag:"Daily care",desc:"A daytime sun-care essential. SPF as labelled.",emoji:"☀️",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=650&q=80"},
+{id:4,name:"Vanilla Silk Body Lotion",cat:"Bodycare",price:450,tag:"New",desc:"A lovely after-shower body-care pick.",emoji:"🤍",img:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=650&q=80"},
+{id:5,name:"Blush Tint",cat:"Beauty",price:399,tag:"Pretty pick",desc:"A soft pop of colour for your everyday look.",emoji:"💗",img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=650&q=80"},
+{id:6,name:"Petal Lip Balm",cat:"Beauty",price:249,tag:"Everyday",desc:"A handbag-friendly lip-care favourite.",emoji:"🌷",img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=650&q=80"},
+{id:7,name:"Cloud Headband",cat:"Accessories",price:199,tag:"Cute & cosy",desc:"Keep hair away while enjoying your routine.",emoji:"🎀",img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=650&q=80"},
+{id:8,name:"Self-care Pouch",cat:"Accessories",price:299,tag:"On the go",desc:"A pretty pouch for your daily essentials.",emoji:"👜",img:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=650&q=80"}
+];
+catalog[5].img="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=650&q=80";
+let category="All",cart=[],favorites=new Set();
+const $=id=>document.getElementById(id);
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function toast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function renderProducts(){
+ let list=catalog.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes($("search").value.toLowerCase()));
+ if($("sort").value==="low")list.sort((a,b)=>a.price-b.price);if($("sort").value==="high")list.sort((a,b)=>b.price-a.price);
+ $("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='#f8e3e9';this.parentElement.insertAdjacentHTML('beforeend','<div style=&quot;display:grid;place-items:center;height:100%;font-size:55px&quot;>${p.emoji}</div>') }"><span class="tag">${p.tag}</span><button class="heart ${favorites.has(p.id)?'on':''}" onclick="toggleFavorite(${p.id})" aria-label="Add ${p.name} to favourites">${favorites.has(p.id)?'♥':'♡'}</button></div><div class="info"><div class="type">${p.cat}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">ADD +</button></div></div></article>`).join(""):'<div class="empty">No products found. Try another search ♡</div>';
+}
+function toggleFavorite(id){favorites.has(id)?favorites.delete(id):favorites.add(id);renderProducts();toast(favorites.has(id)?"Added to your favourites ♡":"Removed from favourites")}
+function addToCart(id){const item=cart.find(x=>x.id===id);item?item.qty++:cart.push({id,qty:1});renderCart();toast("Added to your bag ♡")}
+function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);renderCart()}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart()}
+function renderCart(){
+ const total=cart.reduce((s,x)=>s+catalog.find(p=>p.id===x.id).price*x.qty,0);
+ $("count").textContent=cart.reduce((s,x)=>s+x.qty,0);$("subtotal").textContent=money(total);
+ $("cartItems").innerHTML=cart.length?cart.map(x=>{const p=catalog.find(y=>y.id===x.id);return `<div class="cartrow"><div><b>${p.name}</b><small>${money(p.price)} each</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${p.id},1)">+</button><button class="remove" onclick="removeItem(${p.id})">Remove</button></div></div><b>${money(p.price*x.qty)}</b></div>`}).join(""):'<div class="cartempty">Your bag is waiting for a little love ♡</div>';
+}
+function openCart(){$("overlay").classList.add("open")}function closeCart(){$("overlay").classList.remove("open")}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
+$("search").addEventListener("input",renderProducts);$("sort").addEventListener("change",renderProducts);
+$("openCart").addEventListener("click",openCart);$("closeCart").addEventListener("click",closeCart);$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closeCart()});
+$("checkout").addEventListener("click",()=>{if(!cart.length){toast("Your shopping bag is empty");return}toast("This is a demo store — checkout is not connected.");});
+$("menuBtn").addEventListener("click",()=>$("links").classList.toggle("open"));$("links").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("links").classList.remove("open")));
+$("signup").addEventListener("submit",e=>{e.preventDefault();toast("Thank you for joining Blush & Bloom ♡");$("email").value=""});
+renderProducts();renderCart();
+</script>
+</body></html>
